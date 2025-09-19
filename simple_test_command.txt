@@ -1,0 +1,41 @@
+Generate a complete User Management API using Spring Boot. 
+
+**Business Logic**: Create a user registration and authentication system that:
+1. Accepts user registration requests with name, email, and password
+2. Validates user input (email format, password strength)
+3. Stores user data securely 
+4. Provides login functionality with JWT token generation
+5. Returns user profile information
+
+**Required Data Models**:
+
+**Input (UserRegistrationRequest)**:
+- firstName, lastName, email, password, confirmPassword
+
+**Output (UserResponse)**:
+- userId, firstName, lastName, email, registrationDate, isActive
+
+**Business Rules**:
+1. Email must be unique and valid format
+2. Password must be at least 8 characters with uppercase, lowercase, and numbers
+3. Passwords must match (password == confirmPassword)
+4. Generate secure JWT tokens for authentication
+5. Hash passwords before storage
+
+**Technical Requirements**:
+- Complete Spring Boot application with REST controllers, services, repositories
+- JPA entities for user data persistence
+- BCrypt password hashing
+- JWT token generation and validation
+- Comprehensive unit/integration tests with realistic user data
+- Complete business validation logic (no placeholders)
+- OpenAPI 3.0 specification
+- Production-ready error handling, security, logging
+- Maven configuration, application.yml, Dockerfile
+
+**Test Scenarios**: Generate tests for successful registration, duplicate email, invalid password, successful login, invalid credentials.
+
+Endpoints: 
+- POST /api/users/register
+- POST /api/users/login  
+- GET /api/users/profile 

@@ -1,0 +1,44 @@
+Generate a complete Professional Claims Eligibility API for a healthcare insurance company using Spring Boot. 
+
+**Business Logic**: Create an eligibility validation system that:
+1. Receives eligibility inquiries with patient demographics and claim details
+2. Validates patients against Member API (active coverage, demographics match)  
+3. Validates providers against Claims API (NPI exists, in-network status)
+4. Applies complex eligibility rules (procedure coverage, benefit limits, claim history)
+5. Returns detailed eligibility responses with approval/rejection details
+
+**Required Data Models**:
+
+**Input (EligibilityInquiryRequest)**:
+- submitterId, patientFirstName, patientLastName, patientDOB (YYYY-MM-DD)
+- startDate, endDate (YYYY-MM-DD), providerId (NPI), procedureCode (CPT/HCPCS)
+- claimAmount (BigDecimal)
+
+**Output (EligibilityInquiryResponse)**:
+- claimId, claimStatus ("Eligible"/"Not Eligible"/"Pending Review")
+- requestedAmount, approvedAmount, rejectCode, rejectReason
+- processingTimestamp, coverageDetails
+
+**External APIs (Mock)**:
+- MemberApiResponse: memberId, firstName, lastName, dateOfBirth, gender, isActive, contactInformation, coverageStartDate, coverageEndDate, planType
+- ClaimApiResponse: claimId, patientId, providerId, claimAmount, claimDate, status, procedureCode
+
+**Business Rules to Implement**:
+1. Member must exist and be active (isActive=true), service dates within coverage period
+2. Provider must exist in claims history and be in-network
+3. Procedure must be covered under member's plan
+4. Apply deductibles, co-pays, coinsurance; validate against benefit limits
+5. Check for duplicate claims and frequency limits
+
+**Technical Requirements**:
+- Complete Spring Boot application with REST controllers, services, repositories
+- MapStruct mappers for all data transformations between APIs
+- Comprehensive unit/integration tests with realistic healthcare data
+- Complete business validation logic (no placeholders or stubs)
+- OpenAPI 3.0 specification with full documentation
+- Production-ready error handling, security, logging
+- Maven configuration, Dockerfile, deployment instructions
+
+**Test Scenarios**: Generate tests for eligible claims, inactive members, invalid providers, uncovered procedures, benefit limits exceeded, and duplicate claims.
+
+Endpoint: POST /api/v1/eligibility/inquiry 

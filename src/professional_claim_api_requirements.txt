@@ -1,0 +1,42 @@
+1. API Overview & Purpose:
+API Name: eg SubmitProfessionalClaimAPI
+Brief Description: This API will allow our internal billing system to send professional claims to our clearinghouse, which uses Edifecs for processing. It should transform our internal patient/encounter data into an 837P.
+Target User/System: Internal Billing System, Edifecs.
+
+2. Core Functionality / User Stories:
+As a billing system, I want to submit a new professional claim for a patient encounter, so that it can be processed by Edifecs and sent to the payer for reimbursement. The API should handle all necessary patient, provider, diagnosis, and service line details.
+
+3. Input Data / Request Details:
+Patient ID, Encounter ID (these are internal IDs).
+We'll get patient demographics from our PatientInfoAPI.
+Encounter details (dates, location) from our EncounterService.
+Diagnosis codes (ICD-10) and Procedure codes (CPT) from our ClinicalDataAPI.
+Provider NPIs and Facility NPIs from ProviderRegistryAPI.
+Charge amounts for each service line.
+
+4. Output Data / Response Details:
+Should return a confirmation of submission or a list of validation errors.
+The primary output that Edifecs consumes is the raw EDI 837P text file.
+
+5. Business Rules & Logic:
+All claims must have a valid 10-digit NPI for the billing provider.
+If the service type is 'Telehealth', a specific modifier ('GT') must be added to the CPT code.
+For claims going to 'HealthCo Insurance' (Payer ID: PAYERABC), the subscriber's address must always be present.
+Diagnosis codes must be valid ICD-10-CM.
+
+6. Security & Compliance Considerations (Healthcare Specific):
+Handles PHI. Must be HIPAA compliant.
+No PHI should be logged in plain text.
+Authentication via OAuth2.
+
+7. Error Handling:
+If required fields are missing, return a clear error message.
+If NPI is invalid, return an error.
+
+8. Performance & Scalability (Non-Functional):
+Expect up to 50 claims per minute during peak hours.
+Response time under 1 second.
+
+9. Existing Documentation/References:
+Link to internal BRD for Claim Submission v2.1
+Link to Edifecs 837P Implementation Guide for HealthCo Insurance. 
